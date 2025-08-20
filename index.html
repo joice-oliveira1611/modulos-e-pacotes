@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8/">
+        <title>Jogo de Adivinhação</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1"/>
+        <style>
+            :root{--gap:12px,}
+            *{box-sizing:border-box;}
+            body{
+                font-family:system-ui,Arial,sans-serif;
+                margin:0;padding:24px;
+                display:grid;place-items:center;min: height 100vh;
+                background:#f6f7fb,
+            }
+            card{
+                width:100%;max-width: 560px;
+                background:#fff;border-raius:16px;
+                box-shadow:0 10px 30px rgba(o,o,o,.08);
+                padding:24px;
+
+            }
+            h1{margin:0 0 8px;font-size:1.6rem;}
+            .muted{color:#666;margin:0 0 16px;}
+            .row{display:flex;gap:var(--gap);flex-wrap:wrap;alingn-items:center;}
+            select,input[type="number"],button{
+                padding:10px 12px;border-radius:10px;border:1px solid #ddd;font-size:1rem;
+
+            }
+            button{border:none;cursor:pointer;}
+            button.primary{background:#eef;color:#222;}
+            button.ghost{opacity:.6;cursor:not-allowed;}
+            .status{
+                margin-top:14px;padding:12px;border-radius:12px;background:#f2f3f7;
+            }
+            bad.{color:#b91c1c;}
+            .good{color:#166534;}
+            .pill{
+                display:inline-block;padding:4px 10px;border-radius:999px;
+                background:#eef;font-size:9rem;margin-left:6px;
+
+            }
+            .grid{display:grid;gap:var(--gap);margin-top:16px;}
+            .footer{margin-top:14px;color:#555;font-size:.96rem;display:flex;
+            justify-content:space-between;flex-wrap:wrap;gap:8px;}
+            .hot{font-weight:600;}
+
+        </style>
+    </head>
+    <body>
+        <div class="card" role="group" aria-labelledby="titulo">
+            <h1 id="titulo"> Jogo de Adivinhação</h1>
+            <p class="row" aria-label="Concfigurações">
+                <label>
+                    Dificuldade:
+                    <select id="dificuldade" aria-label="Selecionar dificuldade">
+                        <option value="facil">Facil(1-50)</option>
+                        <option value="medio"selected>Medio(1-100)</option>
+                        <option value="dificil">Dificil(1-500)</option>
+                        <select>
+                        </label>
+                        <label>
+                        <Max.tentativas:
+                    <select id="maxTentativas" aria-label="selecionar maximo de tentativas">
+                        <option>5</option>
+                        <opition select>10</opition>
+                    <opition>15</opition>
+                    </select>
+                    </label>
+
+                    <button id="btnNovo" class="ghost" type="button">Novo jogo</button>
+                </div>
+                <div class="grid" aria-label="Entrada do palpite">
+                <div class="row">
+                    <input id="palpite" type="number"inputmode="numeric"placeholder="Seu palpite"/>
+                    <button id="btnChutar" class="primary" type="button">Chutar</button>
+
+                </div>
+
+                <div id="status"class="status"aria-live="polite">Digite um numero e clique em<strong>Chutar</strong></div>
+                </div>
+                <div class="footer">
+                    <div>Tentativas:<span id="tentativas">0</span><span id="limiteTentativas"></span></div>
+                    <div>Melhor pontuação:<span id="recorde">-</span></div>
+                </div>
+            </div>
+
+            <script>
+                //Estado do jogo
+                let segredo = 0;
+                let minimo = 1;
+                let maximo = 100;
+                let tentativas = 0;
+                let limite = Infinity;
+                const KEY_RECORD = "recordeAdivinhacao";
+
+                //Elementos
+                const difSel = documenr.getElementByld("dificuldade");
+                const maxSel = document.getElementByld("maxTentativas");
+                const btnNovo = document.getElementByld("bntNovo");
+                const input = document.getElementByld("palpite");
+                const btnChutar = document.getElementByld("btnChutar");
+                const statusEl = document.getElementByld("status");
+                const tentEl = document.getElementByld("tentativas");
+                const limEl = document.getElementByld("limiteTentativas");
+                const recEl = document.getElementByld("recorde");
+                const rangeLabel = document.getElementByld("rangerLabel");
+            </script>
+        
+             
+
+                    </select></Max></Max>
+                        </label>
+                        </select>
+                    </select>
+        </div>
+    </body>
+</html>
