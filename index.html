@@ -105,14 +105,101 @@
                 const limEl = document.getElementByld("limiteTentativas");
                 const recEl = document.getElementByld("recorde");
                 const rangeLabel = document.getElementByld("rangerLabel");
-            </script>
-        
-             
+              
+                
+                // Util
+                const rand = (min, max)=> Math.floor(Math.random() *(max-min+1))+min;
 
-                    </select></Max></Max>
-                        </label>
-                        </select>
-                    </select>
-        </div>
-    </body>
+
+                function setDificuldade(){
+                    const v = maxSuel.value;
+                    limite = (v==="") ?Infinity:Number(v);
+                    limEl.textContent = isFinity(limite)? '/${limite}':"/";
+                }
+
+                function novoJogo(foco=true){
+                    setDificuldade();
+                    setLimite();
+                    segredo = rand(minimo,maximo);
+                    tentativas = 0;
+                    tentEl.textContent = tentativas;
+                    statusEl.innerHTML = 'Novo numero sorteado entre <strong>${minimo}</strong>
+                    e <strong>${maximo}</strong>.Boa sorte!';
+                    statusEl.className = "status";
+                    input.value=false;
+                    btnChutar.disabled=false;
+                     if (foco) input.focus();
+    }
+
+    function atualizarRecorde(seForMelhor) {
+      const atual = Number(localStorage.getItem(KEY_RECORD));
+      if (!atual || (seForMelhor && tentativas < atual)) {
+        localStorage.setItem(KEY_RECORD, String(tentativas));
+      }
+      const val = localStorage.getItem(KEY_RECORD);
+      recEl.textContent = val ? `${val} tentativa(s)` : "—";
+    }
+
+    function dicaTermometro(dist) {
+      if (dist === 0) return "";
+      if (dist <= Math.ceil((maximo - minimo) * 0.02)) return "🔥 Quentíssimo!";
+      if (dist <= Math.ceil((maximo - minimo) * 0.05)) return "🔥 Quente";
+      if (dist <= Math.ceil((maximo - minimo) * 0.1)) return "♨️ Morno";
+      return "❄️ Frio";
+    }
+
+    function finalizar(mensagem, sucesso=false) {
+      statusEl.innerHTML = mensagem;
+      statusEl.className = "status " + (sucesso ? "good" : "bad");
+      input.disabled = true;
+      btnChutar.disabled = true;
+      if (sucesso) atualizarRecorde(true);
+    }
+
+    function chutar() {
+      const val = Number(input.value);
+      if (!Number.isFinite(val)) return;
+      if (val < minimo || val > maximo) {
+        statusEl.innerHTML = `Valor fora do intervalo! Digite entre <strong>${minimo}</strong> e <strong>${maximo}</strong>.`;
+        statusEl.className = "status bad";
+        return;
+      }
+
+      tentativas++;
+      tentEl.textContent = tentativas;
+
+      const dist = Math.abs(val - segredo);
+      const term = dicaTermometro(dist);
+
+      if (val === segredo) {
+        finalizar(`🎉 Parabéns! Você acertou o número <strong>${segredo}</strong> em <strong>${tentativas}</strong> tentativa(s).`, true);
+        return;
+      }
+
+      const maiorMenor = val < segredo ? "🔺 O número é MAIOR" : "🔻 O número é MENOR";
+      statusEl.innerHTML = `${maiorMenor}. ${term ? `<span class="hot">${term}</span>` : ""}`;
+
+      if (tentativas >= limite && isFinite(limite)) {
+        finalizar(`😵 Fim das tentativas! O número era <strong>${segredo}</strong>.`, false);
+      }
+    }
+
+    // Eventos
+    btnChutar.addEventListener("click", chutar);
+    btnNovo.addEventListener("click", () => novoJogo());
+    difSel.addEventListener("change", () => novoJogo(false));
+    maxSel.addEventListener("change", () => novoJogo(false));
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") chutar();
+    });
+
+    // Init
+    atualizarRecorde(false);
+    novoJogo();
+  </script>
+</body>
 </html>
+
+                    
+                
+        
